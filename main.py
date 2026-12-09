@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """make.fun entry for Funniest "I'm Not a Robot" Proof Wins."""
 
+import re
 from pathlib import Path
 
 OUTPUT_PATH = Path("/output/entry.txt")
 
 ENTRY = (
-    "I just blew on a spoonful of ice cream and still checked "
-    "my empty kitchen for witnesses, proving no intelligence here is artificial."
+    "If I were an AI, I wouldn't have blown on my ice cream at midnight "
+    "and then avoided eye contact with the microwave."
 )
 
 MAX_WORDS = 25
@@ -23,6 +24,9 @@ def validate_entry(text: str) -> None:
     words = stripped.split()
     if len(words) > MAX_WORDS:
         raise ValueError(f"Entry must be at most {MAX_WORDS} words, got {len(words)}.")
+    terminal_marks = re.findall(r"[.!?]+", stripped)
+    if len(terminal_marks) != 1 or not stripped.endswith((".", "!", "?")):
+        raise ValueError(f"Entry must be exactly one sentence, found {len(terminal_marks)} terminators.")
 
 
 def main() -> None:
